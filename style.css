@@ -1,0 +1,205 @@
+:root {
+  --bg-gradient-off: linear-gradient(135deg, #0a0812 0%, #020104 100%);
+  --bg-gradient-on: linear-gradient(135deg, #120E1F 0%, #050409 100%);
+  --cyan: #00f3ff;
+  --pink: #ff007f;
+  --error-color: #ff3333;
+  --success-color: #39ff14;
+  --text-main: #ffffff;
+  --text-muted: #a09db0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: var(--bg-gradient-off);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  overflow-x: hidden;
+  transition: background 0.8s ease;
+}
+
+body.system-online {
+  background: var(--bg-gradient-on);
+}
+
+.scene {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.lamp-switch {
+  height: 500px;
+  cursor: pointer;
+  mix-blend-mode: screen; 
+  opacity: 0.3;
+  filter: grayscale(80%);
+  transition: all 0.5s ease;
+}
+
+body.system-online .lamp-switch {
+  opacity: 1;
+  filter: grayscale(0%) drop-shadow(0 0 15px rgba(0, 243, 255, 0.5));
+}
+
+.form-wrapper {
+  opacity: 0;
+  transform: translateX(-30px);
+  pointer-events: none;
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: blur(5px);
+  width: 100%;
+  max-width: 450px;
+}
+
+body.system-online .form-wrapper {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  filter: blur(0px);
+}
+
+.form-container {
+  background: rgba(18, 14, 31, 0.8);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  padding: 40px 30px;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.1), inset 0 0 20px rgba(255, 0, 127, 0.05);
+}
+
+.form-header {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  color: var(--text-main);
+  text-shadow: 0 0 10px rgba(255, 0, 127, 0.8);
+}
+
+.form-header span {
+  color: var(--cyan);
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
+}
+
+.input-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px 15px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #332d4a;
+  border-radius: 6px;
+  color: var(--text-main);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #555169;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 12px rgba(255, 0, 127, 0.3);
+}
+
+.error-msg {
+  color: var(--error-color);
+  font-size: 0.8rem;
+  margin-top: 6px;
+  display: none;
+  text-shadow: 0 0 5px rgba(255, 51, 51, 0.5);
+}
+
+.input-group.error input, .input-group.error textarea {
+  border-color: var(--error-color);
+  box-shadow: 0 0 8px rgba(255, 51, 51, 0.3);
+}
+
+.input-group.error .error-msg {
+  display: block;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: transparent;
+  color: var(--cyan);
+  border: 2px solid var(--cyan);
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+button:hover {
+  background: var(--cyan);
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+}
+
+.success-msg {
+  display: none;
+  background: rgba(57, 255, 20, 0.1);
+  border: 1px solid var(--success-color);
+  color: var(--success-color);
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
+}
+
+@media (max-width: 768px) {
+  .scene {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .lamp-switch {
+    height: 250px;
+    transform: rotate(90deg);
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Falcon Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="scene">
+    <img src="https://m.media-amazon.com/images/I/71jIfDWFmEL.jpg" alt="Neon Floor Lamp" class="lamp-switch" id="lampSwitch">
+
+    <div class="form-wrapper" id="formWrapper">
+      <div class="form-container">
+        <div class="success-msg" id="successMsg">Message transmitted successfully!</div>
+
+        <h2 class="form-header">Contact</h2>
+        
+        <form id="retroForm" novalidate>
+          <div class="input-group" id="groupName">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="e.g., Chanchal">
+            <div class="error-msg" id="errorName">Name must be 2-50 characters (letters only).</div>
+          </div>
+
+          <div class="input-group" id="groupEmail">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="user@network.com">
+            <div class="error-msg" id="errorEmail">Please enter a valid email address.</div>
+          </div>
+
+          <div class="input-group" id="groupMessage">
+            <label for="message">Transmission Data</label>
+            <textarea id="message" placeholder="Type your message here..."></textarea>
+            <div class="error-msg" id="errorMessage">Message cannot be empty.</div>
+          </div>
+
+          <button type="submit">Execute</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
